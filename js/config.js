@@ -1,6 +1,6 @@
 /* ============================================================================
    LA ÚLTIMA CAJITA DEL AÑO — CONFIGURACIÓN CENTRAL
-   Manada Milú · Bienvenida al 2027
+   Manada MyLU · Bienvenida al 2027
    ----------------------------------------------------------------------------
    Este es el ÚNICO archivo que debe editar para adaptar la dinámica a otro año.
    Todo lo que está aquí es público: no escriba contraseñas, tokens ni datos
@@ -21,12 +21,12 @@ const CONFIG = {
 
   /* -------------------------------------------------------- IDENTIDAD --- */
   nombreDinamica: 'La última cajita del año',
-  comunidad: 'Manada Milú',
-  mascota: 'Luni, el elefantico',
+  comunidad: 'Manada MyLU',
+  mascota: 'Luny, el elefantico',
 
   /* ------------------------------------------------------------- TEXTOS --- */
   // Subtítulo sobre el título principal.
-  tituloSuperior: 'Manada Milú · Bienvenida al {anio}',
+  tituloSuperior: 'Manada MyLU · Bienvenida al {anio}',
 
   // Título principal. El {anio} grande se muestra aparte (span .anio).
   titulo: '✨ La última cajita del año ✨',
@@ -51,7 +51,7 @@ const CONFIG = {
   textoExito:
     'Su mensaje descansará en nuestra cajita hasta el primero de enero.\n\n' +
     'Gracias por formar parte de esta historia.\n\n' +
-    'Atentamente, Manada Milú. 🐘✨',
+    'Atentamente, Manada MyLU. 🐘✨',
 
   /* -------------------------------------------------------------- BACKEND --- */
   // URL del Web App de Google Apps Script, terminada en /exec.
@@ -105,8 +105,8 @@ const CONFIG = {
 
   /* --------------------------------------------------------------- EXTRAS --- */
   // Texto pequeño del pie de página.
-  piePagina: 'Hecho con cariño por la Manada Milú para recibir el {anio} 🐘💙',
+  piePagina: 'Hecho con cariño por la Manada MyLU para recibir el {anio} 🐘💙',
 
   // Nombre del sitio que aparece en la vista previa al compartir.
-  nombreSitio: 'La última cajita del año · Manada Milú'
+  nombreSitio: 'La última cajita del año · Manada MyLU'
 };
