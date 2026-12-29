@@ -123,7 +123,8 @@
   transform: none;
 }
 
-.btn--principal {
+.hero__acciones .btn--principal,
+.btn--depositar {
   animation: latido 4.5s ease-in-out 2s infinite;
 }
 
@@ -210,12 +211,6 @@
 
   .hero__titulo::after {
     display: none;
-  }
-
-  .escena__cajita,
-  .escena__luni-img,
-  .escena__destello {
-    animation: none;
   }
 
   .escena-exito__sobre {

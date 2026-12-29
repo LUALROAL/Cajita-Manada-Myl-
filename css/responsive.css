@@ -21,10 +21,6 @@
     max-width: 560px;
   }
 
-  .escena__cajita {
-    width: 178px;
-  }
-
   .pasos__rejilla {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
@@ -69,25 +65,11 @@
     max-width: 240px;
   }
 
-  /* Escena más compacta (TikTok in-app browser) */
-  .hero__escena {
-    margin-bottom: 16px;
-  }
-
-  .escena__cajita {
-    width: 144px;
-  }
-
-  .escena__luni {
-    margin-left: -24px;
-  }
-
-  .escena__luni-img {
-    width: 70px;
-  }
-
-  .escena__luni-nombre {
-    font-size: 0.52rem;
+  /* Banner y slider más compactos (TikTok in-app browser) */
+  .hero__banner {
+    margin-bottom: 22px;
+    border-radius: 22px;
+    aspect-ratio: 4 / 3;
   }
 
   .hero__mensaje {
@@ -124,6 +106,39 @@
 
   .apartado__pregunta {
     font-size: 0.84rem;
+  }
+
+  .tarjeta__cajita {
+    width: 62px;
+  }
+
+  /* Barra del slider */
+  .slider__acciones {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn--nav {
+    padding: 14px 12px;
+    font-size: 0.9rem;
+  }
+
+  .slider__barra.es-ultimo .slider__acciones {
+    grid-template-columns: 1fr;
+  }
+
+  .punto {
+    width: 9px;
+    height: 9px;
+  }
+
+  .punto--activo {
+    width: 22px;
+  }
+
+  .slider__paso {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
   }
 
   .hero__acciones {
@@ -339,14 +354,6 @@
 
   .segmento__cara {
     min-height: 70px;
-  }
-
-  .escena__cajita {
-    width: 126px;
-  }
-
-  .escena__luni-img {
-    width: 62px;
   }
 
   .emojis {

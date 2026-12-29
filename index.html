@@ -12,10 +12,7 @@
 
   <!-- ====================================================================
        OPEN GRAPH / WHATSAPP
-       IMPORTANTÍSIMO: estas URLs deben ser ABSOLUTAS para que la vista
-       previa funcione al compartir el enlace. Reemplace
-       https://lualroal.github.io/Cajita-Manada-Myl-/ por la URL real de su
-       GitHub Pages (ver README, paso 8).
+       Las URLs deben ser ABSOLUTAS para que la vista previa funcione.
        ==================================================================== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="La última cajita del año · Manada Milú">
@@ -60,17 +57,15 @@
   <header class="hero" id="inicio">
     <div class="hero__contenido">
 
-      <!-- La cajita mágica + Luni -->
-      <div class="hero__escena" aria-hidden="true">
-        <div class="escena">
-          <img class="escena__cajita" src="assets/images/cajita.svg" alt="" width="232" height="232" decoding="async">
-          <span class="escena__luni">
-            <img class="escena__luni-img" src="assets/images/luni.svg" alt="" width="104" height="104" decoding="async">
-            <span class="escena__luni-nombre">Luni</span>
-          </span>
-          <span class="escena__destello escena__destello--a"></span>
-          <span class="escena__destello escena__destello--b"></span>
-        </div>
+      <!-- Luni, el elefantico: imagen de presentación -->
+      <div class="hero__banner">
+        <img
+          class="hero__imagen"
+          src="assets/images/hero-luni.jpg"
+          alt="Luni, el elefantico de la Manada Milú, bajo un cielo estrellado lleno de flores"
+          width="1024" height="1024"
+          fetchpriority="high" decoding="async">
+        <span class="hero__banner-pie">Luni · Manada Milú</span>
       </div>
 
       <p class="hero__eyebrow" data-config="tituloSuperior">Manada Milú · Bienvenida al 2027</p>
@@ -134,193 +129,206 @@
       <a class="btn btn--fantasma" href="#inicio" data-ir-a="inicio">Volver al inicio</a>
     </section>
 
-    <!-- Formulario: 3 mensajes + identificación -->
+    <!-- Formulario en pasos (slider) -->
     <section class="tarjeta" id="formulario" aria-labelledby="formTitulo">
       <header class="tarjeta__cabecera">
+        <img class="tarjeta__cajita" src="assets/images/cajita.svg" alt="" width="76" height="76" decoding="async">
         <p class="tarjeta__etiqueta">Manada Milú · <span data-anio>2027</span></p>
         <h2 class="tarjeta__titulo" id="formTitulo" tabindex="-1">Deje su huellita en la cajita</h2>
         <p class="tarjeta__sub">
-          Tres mensajes y su identificación. Sin correo, sin teléfono, sin contraseña.
+          Cuatro pasos cortos. Sin correo, sin teléfono, sin contraseña.
         </p>
-        <p class="tarjeta__ayuda" id="ayudaGeneral">Cada mensaje admite hasta 2.000 caracteres.</p>
       </header>
 
       <form id="formDeseo" novalidate autocomplete="off">
 
-        <!-- 1. Deseo 2027 -->
-        <div class="apartado">
-          <div class="apartado__cabecera">
-            <span class="apartado__icono" aria-hidden="true">⭐</span>
-            <div class="apartado__texto-cabecera">
-              <h3 class="apartado__titulo" id="tituloDeseo">Mi deseo para el <span data-anio>2027</span></h3>
-              <p class="apartado__pregunta" id="preguntaDeseo">
-                ¿Qué deseas con todo tu corazón para el próximo año?
-              </p>
+        <div class="slider" id="slider" aria-roledescription="carrusel de pasos">
+          <div class="slider__pista" id="pista">
+
+            <!-- PASO 1 · Deseo 2027 -->
+            <div class="slide" role="group" aria-roledescription="paso" aria-label="Paso 1 de 4: Mi deseo para el 2027">
+              <div class="apartado">
+                <div class="apartado__cabecera">
+                  <span class="apartado__icono" aria-hidden="true">⭐</span>
+                  <div class="apartado__texto-cabecera">
+                    <h3 class="apartado__titulo" id="tituloDeseo">Mi deseo para el <span data-anio>2027</span></h3>
+                    <p class="apartado__pregunta" id="preguntaDeseo">
+                      ¿Qué deseas con todo tu corazón para el próximo año?
+                    </p>
+                  </div>
+                </div>
+
+                <label class="sr-only" for="deseo2027">Su deseo para el 2027</label>
+                <textarea
+                  class="entrada entrada--area"
+                  id="deseo2027"
+                  name="deseo2027"
+                  rows="6"
+                  maxlength="2000"
+                  required
+                  placeholder="Escriba aquí su deseo para el 2027..."
+                  aria-describedby="ayudaDeseo contadorDeseo errorDeseo"
+                  enterkeyhint="enter"></textarea>
+
+                <div class="campo__pie">
+                  <p class="campo__ayuda" id="ayudaDeseo">Obligatorio · máximo 2.000 caracteres</p>
+                  <p class="contador" id="contadorDeseo" aria-live="off">0 / 2.000</p>
+                </div>
+
+                <p class="campo__error" id="errorDeseo" role="alert"></p>
+              </div>
             </div>
-          </div>
 
-          <label class="sr-only" for="deseo2027">Su deseo para el 2027</label>
-          <textarea
-            class="entrada entrada--area"
-            id="deseo2027"
-            name="deseo2027"
-            rows="6"
-            maxlength="2000"
-            required
-            placeholder="Escriba aquí su deseo para el 2027..."
-            aria-describedby="ayudaDeseo contadorDeseo errorDeseo"
-            enterkeyhint="enter"></textarea>
+            <!-- PASO 2 · Aprendizaje 2026 -->
+            <div class="slide" role="group" aria-roledescription="paso" aria-label="Paso 2 de 4: Mi aprendizaje del 2026">
+              <div class="apartado">
+                <div class="apartado__cabecera">
+                  <span class="apartado__icono" aria-hidden="true">💭</span>
+                  <div class="apartado__texto-cabecera">
+                    <h3 class="apartado__titulo" id="tituloAprendizaje">Mi aprendizaje del <span data-anio-actual>2026</span></h3>
+                    <p class="apartado__pregunta" id="preguntaAprendizaje">
+                      ¿Qué te enseñó este año? ¿Qué experiencia te hizo crecer o ver la vida de otra manera?
+                    </p>
+                  </div>
+                </div>
 
-          <div class="campo__pie">
-            <p class="campo__ayuda" id="ayudaDeseo">Obligatorio · máximo 2.000 caracteres</p>
-            <p class="contador" id="contadorDeseo" aria-live="off">0 / 2.000</p>
-          </div>
+                <label class="sr-only" for="aprendizaje2026">Su aprendizaje del 2026</label>
+                <textarea
+                  class="entrada entrada--area"
+                  id="aprendizaje2026"
+                  name="aprendizaje2026"
+                  rows="6"
+                  maxlength="2000"
+                  required
+                  placeholder="Escriba aquí lo que aprendió durante este año..."
+                  aria-describedby="ayudaAprendizaje contadorAprendizaje errorAprendizaje"
+                  enterkeyhint="enter"></textarea>
 
-          <p class="campo__error" id="errorDeseo" role="alert"></p>
-        </div>
+                <div class="campo__pie">
+                  <p class="campo__ayuda" id="ayudaAprendizaje">Obligatorio · máximo 2.000 caracteres</p>
+                  <p class="contador" id="contadorAprendizaje" aria-live="off">0 / 2.000</p>
+                </div>
 
-        <!-- 2. Aprendizaje 2026 -->
-        <div class="apartado">
-          <div class="apartado__cabecera">
-            <span class="apartado__icono" aria-hidden="true">💭</span>
-            <div class="apartado__texto-cabecera">
-              <h3 class="apartado__titulo" id="tituloAprendizaje">Mi aprendizaje del <span data-anio-actual>2026</span></h3>
-              <p class="apartado__pregunta" id="preguntaAprendizaje">
-                ¿Qué te enseñó este año? ¿Qué experiencia te hizo crecer o ver la vida de otra manera?
-              </p>
+                <p class="campo__error" id="errorAprendizaje" role="alert"></p>
+              </div>
             </div>
-          </div>
 
-          <label class="sr-only" for="aprendizaje2026">Su aprendizaje del 2026</label>
-          <textarea
-            class="entrada entrada--area"
-            id="aprendizaje2026"
-            name="aprendizaje2026"
-            rows="6"
-            maxlength="2000"
-            required
-            placeholder="Escriba aquí lo que aprendió durante este año..."
-            aria-describedby="ayudaAprendizaje contadorAprendizaje errorAprendizaje"
-            enterkeyhint="enter"></textarea>
+            <!-- PASO 3 · Consejo -->
+            <div class="slide" role="group" aria-roledescription="paso" aria-label="Paso 3 de 4: Mi consejo para alguien">
+              <div class="apartado">
+                <div class="apartado__cabecera">
+                  <span class="apartado__icono" aria-hidden="true">💌</span>
+                  <div class="apartado__texto-cabecera">
+                    <h3 class="apartado__titulo" id="tituloConsejo">Mi consejo para alguien</h3>
+                    <p class="apartado__pregunta" id="preguntaConsejo">
+                      Si pudieras regalarle un consejo a alguien que comienza un nuevo año,
+                      ¿qué le dirías desde lo que aprendiste?
+                    </p>
+                  </div>
+                </div>
 
-          <div class="campo__pie">
-            <p class="campo__ayuda" id="ayudaAprendizaje">Obligatorio · máximo 2.000 caracteres</p>
-            <p class="contador" id="contadorAprendizaje" aria-live="off">0 / 2.000</p>
-          </div>
+                <label class="sr-only" for="consejo">Su consejo para la comunidad</label>
+                <textarea
+                  class="entrada entrada--area"
+                  id="consejo"
+                  name="consejo"
+                  rows="6"
+                  maxlength="2000"
+                  required
+                  placeholder="Escriba aquí su consejo para la comunidad..."
+                  aria-describedby="ayudaConsejo contadorConsejo errorConsejo"
+                  enterkeyhint="enter"></textarea>
 
-          <p class="campo__error" id="errorAprendizaje" role="alert"></p>
-        </div>
+                <div class="campo__pie">
+                  <p class="campo__ayuda" id="ayudaConsejo">Obligatorio · máximo 2.000 caracteres</p>
+                  <p class="contador" id="contadorConsejo" aria-live="off">0 / 2.000</p>
+                </div>
 
-        <!-- 3. Consejo -->
-        <div class="apartado">
-          <div class="apartado__cabecera">
-            <span class="apartado__icono" aria-hidden="true">💌</span>
-            <div class="apartado__texto-cabecera">
-              <h3 class="apartado__titulo" id="tituloConsejo">Mi consejo para alguien</h3>
-              <p class="apartado__pregunta" id="preguntaConsejo">
-                Si pudieras regalarle un consejo a alguien que comienza un nuevo año,
-                ¿qué le dirías desde lo que aprendiste?
-              </p>
+                <p class="campo__error" id="errorConsejo" role="alert"></p>
+              </div>
             </div>
-          </div>
 
-          <label class="sr-only" for="consejo">Su consejo para la comunidad</label>
-          <textarea
-            class="entrada entrada--area"
-            id="consejo"
-            name="consejo"
-            rows="6"
-            maxlength="2000"
-            required
-            placeholder="Escriba aquí su consejo para la comunidad..."
-            aria-describedby="ayudaConsejo contadorConsejo errorConsejo"
-            enterkeyhint="enter"></textarea>
+            <!-- PASO 4 · Identificación -->
+            <div class="slide" role="group" aria-roledescription="paso" aria-label="Paso 4 de 4: ¿Cómo quiere identificarse?">
+              <div class="apartado" role="group" aria-labelledby="tituloIdent">
+                <div class="apartado__cabecera">
+                  <span class="apartado__icono" aria-hidden="true">🐘</span>
+                  <div class="apartado__texto-cabecera">
+                    <h3 class="apartado__titulo" id="tituloIdent">¿Cómo quiere identificarse?</h3>
+                    <p class="apartado__pregunta" id="preguntaIdent">
+                      Como quiera: con su nombre, con un emoji o de forma anónima.
+                    </p>
+                  </div>
+                </div>
 
-          <div class="campo__pie">
-            <p class="campo__ayuda" id="ayudaConsejo">Obligatorio · máximo 2.000 caracteres</p>
-            <p class="contador" id="contadorConsejo" aria-live="off">0 / 2.000</p>
-          </div>
+                <div class="segmentos">
+                  <label class="segmento">
+                    <input type="radio" name="tipoIdentificacion" value="nombre" class="sr-only" checked>
+                    <span class="segmento__cara">
+                      <span class="segmento__emoji" aria-hidden="true">👤</span>
+                      <span class="segmento__texto">Mi nombre</span>
+                    </span>
+                  </label>
 
-          <p class="campo__error" id="errorConsejo" role="alert"></p>
-        </div>
+                  <label class="segmento">
+                    <input type="radio" name="tipoIdentificacion" value="emoji" class="sr-only">
+                    <span class="segmento__cara">
+                      <span class="segmento__emoji" aria-hidden="true">😊</span>
+                      <span class="segmento__texto">Un emoji</span>
+                    </span>
+                  </label>
 
-        <!-- 4. Identificación -->
-        <div class="apartado" role="group" aria-labelledby="tituloIdent">
-          <div class="apartado__cabecera">
-            <span class="apartado__icono" aria-hidden="true">🐘</span>
-            <div class="apartado__texto-cabecera">
-              <h3 class="apartado__titulo" id="tituloIdent">¿Cómo quiere identificarse?</h3>
-              <p class="apartado__pregunta" id="preguntaIdent">
-                Como quiera: con su nombre, con un emoji o de forma anónima.
-              </p>
+                  <label class="segmento">
+                    <input type="radio" name="tipoIdentificacion" value="anonimo" class="sr-only">
+                    <span class="segmento__cara">
+                      <span class="segmento__emoji" aria-hidden="true">🎭</span>
+                      <span class="segmento__texto">Anónimo</span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="panel-ident" id="panelNombre">
+                  <label class="campo__etiqueta" for="inputNombre">Su nombre o apodo</label>
+                  <input
+                    class="entrada"
+                    id="inputNombre"
+                    name="nombre"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Ej.: Luna"
+                    autocomplete="nickname"
+                    enterkeyhint="done"
+                    aria-describedby="errorNombre ayudaNombre">
+                  <p class="campo__ayuda" id="ayudaNombre">Solo la administradora de la cajita lo verá.</p>
+                  <p class="campo__error" id="errorNombre" role="alert"></p>
+                </div>
+
+                <div class="panel-ident" id="panelEmoji" hidden>
+                  <p class="campo__etiqueta" id="emojiLeyenda">Elija el emoji que lo represente</p>
+                  <div class="emojis" id="listaEmojis" role="group" aria-labelledby="emojiLeyenda"></div>
+                  <p class="campo__error" id="errorEmoji" role="alert"></p>
+                </div>
+
+                <p class="nota" id="notaAnonimo" hidden>
+                  Se guardará como <strong>Anónimo</strong>. Nadie sabrá quién dejó la huellita.
+                </p>
+              </div>
             </div>
+
           </div>
-
-          <div class="segmentos">
-            <label class="segmento">
-              <input type="radio" name="tipoIdentificacion" value="nombre" class="sr-only" checked>
-              <span class="segmento__cara">
-                <span class="segmento__emoji" aria-hidden="true">👤</span>
-                <span class="segmento__texto">Mi nombre</span>
-              </span>
-            </label>
-
-            <label class="segmento">
-              <input type="radio" name="tipoIdentificacion" value="emoji" class="sr-only">
-              <span class="segmento__cara">
-                <span class="segmento__emoji" aria-hidden="true">😊</span>
-                <span class="segmento__texto">Un emoji</span>
-              </span>
-            </label>
-
-            <label class="segmento">
-              <input type="radio" name="tipoIdentificacion" value="anonimo" class="sr-only">
-              <span class="segmento__cara">
-                <span class="segmento__emoji" aria-hidden="true">🎭</span>
-                <span class="segmento__texto">Anónimo</span>
-              </span>
-            </label>
-          </div>
-
-          <div class="panel-ident" id="panelNombre">
-            <label class="campo__etiqueta" for="inputNombre">Su nombre o apodo</label>
-            <input
-              class="entrada"
-              id="inputNombre"
-              name="nombre"
-              type="text"
-              maxlength="40"
-              placeholder="Ej.: Luna"
-              autocomplete="nickname"
-              enterkeyhint="done"
-              aria-describedby="errorNombre ayudaNombre">
-            <p class="campo__ayuda" id="ayudaNombre">Solo la administradora de la cajita lo verá.</p>
-            <p class="campo__error" id="errorNombre" role="alert"></p>
-          </div>
-
-          <div class="panel-ident" id="panelEmoji" hidden>
-            <p class="campo__etiqueta" id="emojiLeyenda">Elija el emoji que lo represente</p>
-            <div class="emojis" id="listaEmojis" role="group" aria-labelledby="emojiLeyenda"></div>
-            <p class="campo__error" id="errorEmoji" role="alert"></p>
-          </div>
-
-          <p class="nota" id="notaAnonimo" hidden>
-            Se guardará como <strong>Anónimo</strong>. Nadie sabrá quién dejó la huellita.
-          </p>
         </div>
 
-        <!-- Honeypot antispam: invisible para personas, tentador para bots -->
-        <div class="honeypot" aria-hidden="true">
-          <label for="campoSitioWeb">No completar este campo</label>
-          <input type="text" id="campoSitioWeb" name="sitioWeb" tabindex="-1" autocomplete="off">
-        </div>
+        <!-- Barra de navegación del slider -->
+        <div class="slider__barra" id="barraSlider">
+          <div class="slider__progreso">
+            <div class="puntos" id="puntos" role="group" aria-label="Pasos del formulario"></div>
+            <p class="slider__paso" id="pasoTexto">Paso 1 de 4</p>
+          </div>
 
-        <!-- 5. Depósito -->
-        <div class="envio">
-          <button class="btn btn--principal btn--grande btn--ancho" type="submit" id="btnEnviar">
-            <span class="btn__spinner" aria-hidden="true"></span>
-            <span id="textoBotonEnviar" data-config="textoBotonEnviar">🎁 DEPOSITAR EN LA CAJITA</span>
-          </button>
+          <div class="slider__acciones">
+            <button type="button" class="btn btn--fantasma btn--nav" id="btnAtras">← Atrás</button>
+            <button type="button" class="btn btn--principal btn--nav" id="btnSiguiente">Siguiente →</button>
+          </div>
 
           <p class="estado" id="estadoEnvio" role="status" aria-live="polite"></p>
 
@@ -328,6 +336,12 @@
             Su huellita se guarda en privado. Solo la administradora de la Manada puede
             abrir la cajita.
           </p>
+        </div>
+
+        <!-- Honeypot antispam: invisible para personas, tentador para bots -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="campoSitioWeb">No completar este campo</label>
+          <input type="text" id="campoSitioWeb" name="sitioWeb" tabindex="-1" autocomplete="off">
         </div>
       </form>
 

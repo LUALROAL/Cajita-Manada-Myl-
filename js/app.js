@@ -232,7 +232,7 @@ const App = (() => {
    * Un temporizador de seguridad garantiza que nada quede invisible.
    */
   function prepararRevelado() {
-    const elementos = $$('.tarjeta, .pasos, .apartado');
+    const elementos = $$('.tarjeta, .pasos');
 
     if (!elementos.length) return;
     if (!('IntersectionObserver' in window)) return;

@@ -17,11 +17,13 @@ Sheets, dentro de una cajita que se abrirá el **1 de enero de 2027**.
 
 | Requisito | Estado |
 |---|---|
-| Pantalla de bienvenida con la cajita y Luni, el elefantico | ✅ |
+| Pantalla de bienvenida con la imagen de Luni, el elefantico | ✅ |
+| Formulario en **pasos tipo slider** (una tarjeta por paso) | ✅ |
 | Tres mensajes obligatorios: deseo 2027, aprendizaje 2026 y consejo | ✅ |
 | Cada mensaje con contador en vivo y máximo 2.000 caracteres | ✅ |
 | Identificación: nombre/apodo, emoji (40 opciones) o anónimo | ✅ |
-| Cada apartado en su propia tarjeta con icono, título y pregunta | ✅ |
+| Cada paso en su propia tarjeta con icono, título y pregunta | ✅ |
+| No deja avanzar si el paso actual está vacío | ✅ |
 | Botón "🎁 DEPOSITAR EN LA CAJITA" con bloqueo anti-doble-clic | ✅ |
 | Confirmación con sobre entrando en la cajita, confeti y fuegos artificiales | ✅ (solo tras la confirmación real del backend) |
 | Guardado centralizado en Google Sheets (zona `America/Bogota`) | ✅ |
@@ -58,7 +60,8 @@ Sheets, dentro de una cajita que se abrirá el **1 de enero de 2027**.
 ├── assets/
 │   ├── icons/favicon.svg      → Favicon (cajita con lazo dorado)
 │   └── images/
-│       ├── cajita.svg         → La cajita mágica (protagonista visual)
+│       ├── hero-luni.jpg      → Imagen de presentación (Luni en el header)
+│       ├── cajita.svg         → La cajita mágica (formulario y modal)
 │       ├── luni.svg           → Luni, el elefantico de la manada
 │       ├── og-image.svg       → Diseño vectorial de la vista previa
 │       ├── og-image.jpg       → Vista previa lista (1200×630, 77 KB)
@@ -254,6 +257,7 @@ URL real de GitHub Pages, por ejemplo:
 2. Deje una huellita de prueba con las tres respuestas.
 3. Debe aparecer el modal **"🎉 ¡Su huellita ya está guardada! 💙"**.
 4. Revise la hoja `Deseos_2027`: los tres textos deben estar **en sus tres columnas**.
+   (El formulario va por pasos: deseo → aprendizaje → consejo → identificación.)
 5. Pruebe en el celular (y desde el navegador interno de TikTok).
 6. Comparta el enlace por WhatsApp y verifique la vista previa.
 
@@ -368,13 +372,14 @@ Solo configuración, sin tocar código:
 | 1 | Huellita con nombre | Complete los 3 mensajes y escriba "Luna" | Fila con `TipoIdentificacion = Nombre` |
 | 2 | Huellita anónima | Elija 🎭 Anónimo | `Identificacion = Anónimo` |
 | 3 | Huellita con emoji | Elija 🐘 | `TipoIdentificacion = Emoji`, `Identificacion = 🐘` |
-| 4 | Los 3 mensajes son obligatorios | Deje el aprendizaje vacío | Error en ese campo, sin petición al backend |
+| 4 | Los 3 mensajes son obligatorios | Deje el aprendizaje vacío y toque "Siguiente" | No avanza y muestra el error del paso |
 | 5 | Solo espacios | Escriba `"     "` en el consejo | Se detecta como vacío (`trim` en ambos lados) |
 | 6 | Superar 2.000 caracteres | Pegue un texto largo en un mensaje | El `maxlength` corta y el contador se pone rojo |
 | 7 | Clics repetidos | Pulse 5 veces rápido | Una sola fila (botón bloqueado + idempotencia) |
 | 8 | Pérdida de conexión | Modo avión y envíe | Mensaje claro; **no** aparece el modal |
 | 9 | Columnas separadas | Revise la hoja | Deseo, aprendizaje y consejo en sus 3 columnas |
 | 10 | Celular / TikTok | Abra desde el teléfono | Todo usable, sin zoom raro, texto de 16 px |
+| 10b | Slider | Toque "Siguiente" y deslice con el dedo | Cambia de paso con animación suave |
 | 11 | Simultaneidad | Dos personas a la vez | Dos filas distintas, sin perder ninguna |
 | 12 | Privacidad | `SU_URL?accion=estado` y `?accion=listar` | Solo estado; `listar` responde `ACCION_INVALIDA` |
 | 13 | Fórmulas y HTML | Deseo: `=1+1` y `<img src=x onerror=alert(1)>` | Se guarda como texto literal |
