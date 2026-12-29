@@ -57,7 +57,7 @@ const CONFIG = {
   // URL del Web App de Google Apps Script, terminada en /exec.
   // Ejemplo: 'https://script.google.com/macros/s/AKfycb.../exec'
   // Instrucciones completas en el README.md (paso 4).
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbx7nd6ZiWNcybDbvuv2BCBKJmCtmdsF4Wyq4KXVaO8O3Eu3xKrhIYw0eyl6Qa2laNvZ/exec',
 
   // Zona horaria usada por el backend para Fecha y Hora.
   zonaHoraria: 'America/Bogota',
