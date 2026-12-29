@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Imagen para la vista previa al compartir (Open Graph / WhatsApp).
+  Medidas: 1200 x 630 px.
+
+  IMPORTANTE: WhatsApp y la mayoría de las redes NO leen SVG.
+  Use assets/images/og-generator.html para exportar este diseño como JPG
+  en un clic (se abre en el navegador, sin instalar nada).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="La última cajita del año">
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05060d"/>
+      <stop offset="0.35" stop-color="#0b1030"/>
+      <stop offset="0.7" stop-color="#241653"/>
+      <stop offset="1" stop-color="#05060d"/>
+    </linearGradient>
+
+    <radialGradient id="brilloAzul" cx="18%" cy="12%" r="60%">
+      <stop offset="0" stop-color="#2b53c9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2b53c9" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="brilloMorado" cx="85%" cy="8%" r="60%">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="brilloOro" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#f3d38a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f3d38a" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="oroTexto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaee"/>
+      <stop offset="0.45" stop-color="#f3d38a"/>
+      <stop offset="1" stop-color="#d9a53b"/>
+    </linearGradient>
+
+    <linearGradient id="lineaOro" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3d38a" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f3d38a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f3d38a" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="suave" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <filter id="resplandor" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="1200" height="630" fill="url(#cielo)"/>
+  <rect width="1200" height="630" fill="url(#brilloAzul)"/>
+  <rect width="1200" height="630" fill="url(#brilloMorado)"/>
+  <rect width="1200" height="630" fill="url(#brilloOro)"/>
+
+  <!-- Fuegos artificiales (esquinas) -->
+  <g opacity="0.55" filter="url(#suave)" stroke="#f3d38a" stroke-width="2" fill="none">
+    <g transform="translate(150 120)">
+      <circle r="10" fill="#f3d38a" opacity="0.5"/>
+      <path d="M0 0 L0 -72 M0 0 L50 -50 M0 0 L72 0 M0 0 L50 50 M0 0 L0 72 M0 0 L-50 50 M0 0 L-72 0 M0 0 L-50 -50"/>
+    </g>
+    <g transform="translate(1040 96)" stroke="#a78bfa">
+      <circle r="8" fill="#a78bfa" opacity="0.45"/>
+      <path d="M0 0 L0 -58 M0 0 L40 -40 M0 0 L58 0 M0 0 L40 40 M0 0 L0 58 M0 0 L-40 40 M0 0 L-58 0 M0 0 L-40 -40"/>
+    </g>
+  </g>
+
+  <!-- Estrellas -->
+  <g fill="#ffffff">
+    <circle cx="92" cy="322" r="2" opacity="0.7"/>
+    <circle cx="248" cy="228" r="1.5" opacity="0.5"/>
+    <circle cx="380" cy="118" r="2.2" opacity="0.8"/>
+    <circle cx="620" cy="86" r="1.4" opacity="0.45"/>
+    <circle cx="812" cy="140" r="1.8" opacity="0.6"/>
+    <circle cx="1108" cy="286" r="2.4" opacity="0.75"/>
+    <circle cx="1012" cy="520" r="1.6" opacity="0.5"/>
+    <circle cx="286" cy="524" r="2" opacity="0.6"/>
+    <circle cx="486" cy="556" r="1.4" opacity="0.4"/>
+    <circle cx="716" cy="512" r="1.9" opacity="0.55"/>
+    <circle cx="150" cy="452" r="1.2" opacity="0.4"/>
+    <circle cx="1150" cy="430" r="1.5" opacity="0.45"/>
+  </g>
+
+  <!-- Tarjeta de cristal -->
+  <g>
+    <rect x="180" y="150" width="840" height="330" rx="34"
+          fill="#ffffff" fill-opacity="0.06"
+          stroke="#f3d38a" stroke-opacity="0.45" stroke-width="1.6"/>
+    <rect x="180" y="150" width="840" height="330" rx="34"
+          fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="10"/>
+  </g>
+
+  <!-- Contenido -->
+  <text x="600" y="246" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="22"
+        fill="#f3d38a" letter-spacing="7" opacity="0.95">
+    MANADA MILÚ · BIENVENIDA AL 2027
+  </text>
+
+  <line x1="430" y1="282" x2="770" y2="282" stroke="url(#lineaOro)" stroke-width="1.4"/>
+
+  <text x="600" y="372" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="64"
+        fill="url(#oroTexto)" filter="url(#resplandor)">
+    La última cajita del año
+  </text>
+
+  <text x="600" y="428" text-anchor="middle"
+        font-family="Helvetica, Arial, sans-serif" font-size="21"
+        fill="#b6c0da" letter-spacing="0.6">
+    Su deseo, su aprendizaje y su consejo · Se abre el 1 de enero de 2027
+  </text>
+
+  <!-- Pie -->
+  <text x="600" y="580" text-anchor="middle"
+        font-family="Helvetica, Arial, sans-serif" font-size="18"
+        fill="#8f9ab6" letter-spacing="4">
+    Manada Milú  ·  2027
+  </text>
+</svg>

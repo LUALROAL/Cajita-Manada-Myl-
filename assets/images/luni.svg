@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Luni, el elefantico de la Manada Milú. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Luni, el elefantico">
+  <defs>
+    <linearGradient id="piel" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#c8dcf7"/>
+      <stop offset="0.55" stop-color="#a6c4ec"/>
+      <stop offset="1" stop-color="#7f9fd4"/>
+    </linearGradient>
+    <linearGradient id="oreja" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9d2f2"/>
+      <stop offset="1" stop-color="#89aad8"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6dd"/>
+      <stop offset="0.5" stop-color="#f3d38a"/>
+      <stop offset="1" stop-color="#d9a53b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sombra -->
+  <ellipse cx="70" cy="128" rx="38" ry="6.5" fill="#04060f" opacity="0.28"/>
+
+  <!-- Orejas -->
+  <ellipse cx="29" cy="60" rx="20" ry="23" fill="url(#oreja)" transform="rotate(-12 29 60)"/>
+  <ellipse cx="111" cy="60" rx="20" ry="23" fill="url(#oreja)" transform="rotate(12 111 60)"/>
+  <ellipse cx="30" cy="61" rx="12.5" ry="14" fill="#6f8fc4" opacity="0.5" transform="rotate(-12 30 61)"/>
+  <ellipse cx="110" cy="61" rx="12.5" ry="14" fill="#6f8fc4" opacity="0.5" transform="rotate(12 110 61)"/>
+
+  <!-- Cuerpo -->
+  <path d="M42 90 q28 -10 56 0 q10 22 -28 26 q-38 -4 -28 -26 z" fill="url(#piel)"/>
+
+  <!-- Patitas -->
+  <ellipse cx="52" cy="115" rx="9" ry="6" fill="#94b2e0"/>
+  <ellipse cx="88" cy="115" rx="9" ry="6" fill="#94b2e0"/>
+
+  <!-- Cabeza -->
+  <ellipse cx="70" cy="60" rx="34" ry="32" fill="url(#piel)"/>
+  <ellipse cx="70" cy="48" rx="24" ry="15" fill="#ffffff" opacity="0.14"/>
+
+  <!-- Trompa -->
+  <path d="M70 74 C71 88 66 94 64 104" fill="none" stroke="#a8c6ee" stroke-width="14"
+        stroke-linecap="round"/>
+  <path d="M66 80 C67 90 64 94 63 100" fill="none" stroke="#ffffff" stroke-width="2.6"
+        stroke-linecap="round" opacity="0.22"/>
+
+  <!-- Colmillos -->
+  <path d="M55 86 q-2 7 2 8 q4 -2 3 -8 z" fill="#fffdf7" opacity="0.95"/>
+  <path d="M85 86 q2 7 -2 8 q-4 -2 -3 -8 z" fill="#fffdf7" opacity="0.95"/>
+
+  <!-- Ojos -->
+  <ellipse cx="56" cy="55" rx="4.5" ry="5.2" fill="#111a33"/>
+  <ellipse cx="84" cy="55" rx="4.5" ry="5.2" fill="#111a33"/>
+  <circle cx="57.5" cy="53.2" r="1.6" fill="#ffffff"/>
+  <circle cx="85.5" cy="53.2" r="1.6" fill="#ffffff"/>
+
+  <!-- Mejillas -->
+  <ellipse cx="45" cy="67" rx="6.4" ry="4.4" fill="#f0a6bb" opacity="0.62"/>
+  <ellipse cx="95" cy="67" rx="6.4" ry="4.4" fill="#f0a6bb" opacity="0.62"/>
+
+  <!-- Sonrisa (a los lados de la trompa) -->
+  <path d="M50 73 q5 4 9 1" fill="none" stroke="#42557d" stroke-width="2.3" stroke-linecap="round" opacity="0.65"/>
+  <path d="M90 73 q-5 4 -9 1" fill="none" stroke="#42557d" stroke-width="2.3" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Estrellita de la manada -->
+  <path d="M113 26 l2.6 6.2 6.2 2.6 -6.2 2.6 -2.6 6.2 -2.6 -6.2 -6.2 -2.6 6.2 -2.6 z" fill="url(#oro)" opacity="0.95"/>
+</svg>

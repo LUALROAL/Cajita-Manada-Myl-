@@ -1,0 +1,424 @@
+/* ============================================================================
+   RESPONSIVE — Ajustes para tablets, celulares y pantallas pequeñas
+   Estrategia: mobile-first en el HTML; aquí solo se corrigen tamaños y
+   se reorganizan componentes cuando el espacio se reduce.
+   ========================================================================== */
+
+/* ------------------------------------------------ 1. Portátiles pequeños --- */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 88px 20px 70px;
+  }
+
+  .contenedor {
+    padding: 0 20px 80px;
+  }
+}
+
+/* -------------------------------------------------------- 2. Tablets --- */
+@media (max-width: 860px) {
+  .hero__mensaje {
+    max-width: 560px;
+  }
+
+  .escena__cajita {
+    width: 178px;
+  }
+
+  .pasos__rejilla {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .paso {
+    padding: 22px 14px;
+  }
+
+  .paso__texto {
+    font-size: 0.82rem;
+  }
+}
+
+/* ------------------------------------------------------- 3. Celulares --- */
+@media (max-width: 700px) {
+  body {
+    line-height: 1.62;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 76px 18px 56px;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 18px;
+  }
+
+  .hero__titulo {
+    font-size: clamp(2rem, 8.6vw, 2.7rem);
+  }
+
+  .anio {
+    font-size: clamp(3.6rem, 21vw, 5.6rem);
+  }
+
+  .separador {
+    margin: 22px auto 20px;
+    max-width: 240px;
+  }
+
+  /* Escena más compacta (TikTok in-app browser) */
+  .hero__escena {
+    margin-bottom: 16px;
+  }
+
+  .escena__cajita {
+    width: 144px;
+  }
+
+  .escena__luni {
+    margin-left: -24px;
+  }
+
+  .escena__luni-img {
+    width: 70px;
+  }
+
+  .escena__luni-nombre {
+    font-size: 0.52rem;
+  }
+
+  .hero__mensaje {
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+
+  .hero__nota {
+    font-size: 0.78rem;
+    margin-top: 22px;
+  }
+
+  /* Apartados del formulario */
+  .apartado {
+    padding: 18px 15px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .apartado__cabecera {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .apartado__icono {
+    width: 40px;
+    height: 40px;
+    font-size: 1.12rem;
+  }
+
+  .apartado__titulo {
+    font-size: 1.05rem;
+  }
+
+  .apartado__pregunta {
+    font-size: 0.84rem;
+  }
+
+  .hero__acciones {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .hero__acciones .btn {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .hero__sellos {
+    gap: 8px;
+    margin-top: 26px;
+  }
+
+  .hero__sellos li {
+    font-size: 0.7rem;
+    padding: 5px 12px;
+  }
+
+  .hero__scroll {
+    margin-top: 28px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .contenedor {
+    padding: 0 16px 64px;
+  }
+
+  .tarjeta {
+    padding: 24px 18px 26px;
+    border-radius: 24px;
+  }
+
+  .tarjeta__cabecera {
+    margin-bottom: 24px;
+  }
+
+  .tarjeta__sub {
+    font-size: 0.88rem;
+  }
+
+  .campo {
+    margin-bottom: 26px;
+  }
+
+  .campo__leyenda {
+    font-size: 0.94rem;
+  }
+
+  /* Segmentos: siguen en 3 columnas, más compactos */
+  .segmentos {
+    gap: 8px;
+  }
+
+  .segmento__cara {
+    min-height: 76px;
+    padding: 10px 4px;
+    gap: 4px;
+    font-size: 0.78rem;
+    border-radius: 14px;
+  }
+
+  .segmento__emoji {
+    font-size: 1.3rem;
+  }
+
+  .emojis {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 6px;
+    max-height: 216px;
+    padding: 10px;
+  }
+
+  .emoji-opcion__cara {
+    min-height: 42px;
+    font-size: 1.3rem;
+    border-radius: 10px;
+  }
+
+  .chip {
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+
+  .entrada {
+    padding: 14px 15px;
+    border-radius: 15px;
+  }
+
+  .entrada--area {
+    min-height: 165px;
+    padding: 15px;
+  }
+
+  .btn {
+    min-height: 54px;
+    padding: 15px 22px;
+  }
+
+  .btn--grande {
+    min-height: 58px;
+    padding: 17px 26px;
+    font-size: 1rem;
+  }
+
+  .pasos {
+    margin-top: 56px;
+  }
+
+  .pasos__rejilla {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .paso {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    grid-template-areas:
+      'icono titulo'
+      'icono texto';
+    gap: 2px 12px;
+    padding: 18px;
+    text-align: left;
+  }
+
+  .paso__icono {
+    grid-area: icono;
+    align-self: center;
+    margin: 0;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .paso__titulo {
+    grid-area: titulo;
+    font-size: 0.94rem;
+  }
+
+  .paso__texto {
+    grid-area: texto;
+    font-size: 0.84rem;
+  }
+
+  .pie {
+    padding-bottom: 46px;
+  }
+
+  .btn-arriba {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
+
+  .modal {
+    padding: 16px;
+  }
+
+  .modal__caja {
+    padding: 28px 20px 24px;
+    border-radius: 24px;
+  }
+
+  .escena-exito {
+    width: 100px;
+    height: 100px;
+  }
+
+  .escena-exito__cajita {
+    width: 100px;
+  }
+
+  .modal__acciones .btn {
+    width: 100%;
+  }
+
+  /* Menos desenfoque en pantallas pequeñas = mejor rendimiento */
+  .tarjeta,
+  .modal__caja {
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
+  }
+
+  .modal__fondo {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+}
+
+/* ------------------------------------------------- 4. Celulares chicos --- */
+@media (max-width: 400px) {
+  .hero {
+    padding: 64px 14px 46px;
+  }
+
+  .contenedor {
+    padding: 0 12px 56px;
+  }
+
+  .tarjeta {
+    padding: 20px 14px 22px;
+  }
+
+  .segmento__texto {
+    font-size: 0.72rem;
+  }
+
+  .segmento__cara {
+    min-height: 70px;
+  }
+
+  .escena__cajita {
+    width: 126px;
+  }
+
+  .escena__luni-img {
+    width: 62px;
+  }
+
+  .emojis {
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  }
+
+  .chip {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .hero__sellos li:nth-child(3) {
+    display: none;
+  }
+}
+
+/* ------------------------------------- 5. Pantallas con poca altura --- */
+@media (max-height: 620px) and (min-width: 701px) {
+  .hero {
+    min-height: auto;
+    padding: 70px 20px 50px;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+}
+
+/* ------------------------------------------ 6. Dispositivos táctiles --- */
+@media (hover: none) and (pointer: coarse) {
+  .btn:hover,
+  .paso:hover,
+  .emoji-opcion:hover .emoji-opcion__cara {
+    transform: none;
+  }
+
+  .emoji-opcion:hover .emoji-opcion__cara {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn--principal:hover {
+    box-shadow: var(--sombra-oro);
+  }
+}
+
+/* -------------------------------------------- 7. Orientación horizontal --- */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: 60px;
+    padding-bottom: 40px;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .anio {
+    font-size: clamp(3rem, 12vw, 4.5rem);
+  }
+}
+
+/* ----------------------------------------- 8. Alto contraste / Windows --- */
+@media (forced-colors: active) {
+  .btn--principal,
+  .chip:has(input:checked) {
+    border: 1px solid ButtonText;
+  }
+
+  .anio {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    background: none;
+  }
+}

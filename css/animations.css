@@ -1,0 +1,230 @@
+/* ============================================================================
+   ANIMACIONES — Keyframes, entrada de elementos y respeto a reduced motion
+   ========================================================================== */
+
+/* ------------------------------------------------------------- 1. Keyframes --- */
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes brillar {
+  0%, 100% { opacity: 0.35; transform: scale(0.94); }
+  50% { opacity: 0.75; transform: scale(1.04); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecerSuave {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes latido {
+  0%, 100% { box-shadow: 0 16px 40px rgba(217, 165, 59, 0.24); }
+  50% { box-shadow: 0 20px 54px rgba(217, 165, 59, 0.42); }
+}
+
+@keyframes destello {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes auroraMover {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.05); }
+}
+
+@keyframes aparecerArriba {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------- 2. Fondo animado --- */
+.aurora {
+  animation: auroraMover 26s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------ 3. Entrada del hero --- */
+.hero__eyebrow {
+  animation: aparecer 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero__titulo {
+  animation: aparecer 800ms cubic-bezier(0.22, 0.61, 0.36, 1) 80ms both;
+}
+
+.anio {
+  animation: aparecer 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 180ms both;
+}
+
+.separador {
+  animation: aparecer 700ms cubic-bezier(0.22, 0.61, 0.36, 1) 260ms both;
+}
+
+.hero__mensaje {
+  animation: aparecer 800ms cubic-bezier(0.22, 0.61, 0.36, 1) 320ms both;
+}
+
+.hero__acciones {
+  animation: aparecer 800ms cubic-bezier(0.22, 0.61, 0.36, 1) 420ms both;
+}
+
+.hero__sellos {
+  animation: aparecer 800ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms both;
+}
+
+.hero__scroll {
+  animation: aparecer 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 620ms both, flotar 3.4s ease-in-out 1.6s infinite;
+}
+
+/* Aura suave detrás del año (puro CSS, sin imágenes) */
+.hero__titulo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 60vw;
+  max-width: 620px;
+  height: 60vw;
+  max-height: 620px;
+  transform: translate(-50%, -42%);
+  background: radial-gradient(closest-side, rgba(243, 211, 138, 0.12), transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__titulo {
+  position: relative;
+}
+
+/* ------------------------------------------------- 4. Tarjeta y formulario --- */
+/* El revelado al hacer scroll lo activa app.js con IntersectionObserver.
+   Sin JavaScript (o con movimiento reducido) el contenido siempre es visible:
+   la clase .revelar solo se agrega desde JS. */
+.revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.revelar--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.btn--principal {
+  animation: latido 4.5s ease-in-out 2s infinite;
+}
+
+.btn--principal:disabled,
+.btn--principal.btn--cargando {
+  animation: none;
+}
+
+/* ------------------------------------------------------------ 5. Micro UI --- */
+.hero__sellos li {
+  transition: border-color var(--transicion), color var(--transicion);
+}
+
+.hero__sellos li:hover {
+  border-color: rgba(243, 211, 138, 0.5);
+  color: var(--oro);
+}
+
+.estado--error {
+  animation: aparecerArriba 260ms ease both;
+}
+
+/* -------------------------------------------------- 6. Sobre → cajita --- */
+@keyframes sobreALaCajita {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px) rotate(-10deg) scale(0.9);
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(2px) rotate(5deg) scale(0.78);
+  }
+  85% {
+    opacity: 0.9;
+    transform: translateY(38px) rotate(0deg) scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(52px) rotate(0deg) scale(0.15);
+  }
+}
+
+@keyframes cajitaRecibe {
+  0%,
+  62% {
+    transform: scale(1);
+  }
+  74% {
+    transform: scale(1.04, 0.96);
+  }
+  84% {
+    transform: scale(0.99, 1.01);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* -------------------------------------------------- 6. Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora {
+    opacity: 0.4;
+  }
+
+  .cielo {
+    opacity: 0.75;
+  }
+
+  .hero__titulo::after {
+    display: none;
+  }
+
+  .escena__cajita,
+  .escena__luni-img,
+  .escena__destello {
+    animation: none;
+  }
+
+  .escena-exito__sobre {
+    display: none;
+  }
+
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

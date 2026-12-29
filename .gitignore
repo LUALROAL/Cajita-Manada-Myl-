@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------
+# Sistema operativo
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---------------------------------------------------------------
+# Editores y herramientas
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------
+# Dependencias y logs (el proyecto no las necesita, pero por si acaso)
+# ---------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# ---------------------------------------------------------------
+# Archivos temporales / pruebas locales
+# ---------------------------------------------------------------
+*.tmp
+*.bak
+archivo-prueba.csv
+Deseos_*.csv
+
+# ---------------------------------------------------------------
+# Credenciales y secretos (NUNCA subir esto)
+# ---------------------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+credenciales*.json
+client_secret*.json
+service-account*.json
+token*.json
+
+# ---------------------------------------------------------------
+# Google Apps Script local (.clasp.json contiene el scriptId)
+# ---------------------------------------------------------------
+.clasp.json
+.clasprc.json
+
+# NOTA: js/config.js SÍ se sube al repositorio. Solo contiene datos
+# públicos (URL del Web App, textos y listas). Nunca ponga ahí
+# contraseñas ni tokens.

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de imagen Open Graph · Muro de deseos 2027</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    padding: 32px 20px 60px;
+    background: #07091a;
+    color: #e9eefc;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    text-align: center;
+  }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 6px; }
+  p { color: #9aa5c0; font-size: 0.9rem; max-width: 720px; margin: 0 auto 20px; line-height: 1.6; }
+  canvas {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+  .acciones { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  button, a.boton {
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffeec4, #f3d38a 45%, #d9a53b);
+    color: #1b1305;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  a.boton--sec {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #e9eefc;
+    font-weight: 500;
+  }
+  code { background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 6px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>Imagen de vista previa (1200 × 630)</h1>
+<p>
+  Página de uso único para regenerar <code>assets/images/og-image.jpg</code>.
+  Ábrala en el navegador, pulse <strong>Descargar JPG</strong> y guarde el archivo
+  como <code>assets/images/og-image.jpg</code> dentro del proyecto.
+  El JPG pesa ~10 veces menos que el PNG, que es lo que conviene para WhatsApp.
+  Después podrá borrar este archivo (no se usa en la aplicación).
+</p>
+
+<canvas id="lienzo" width="1200" height="630"></canvas>
+
+<div class="acciones">
+  <button id="descargar" type="button">⬇️ Descargar JPG</button>
+  <a class="boton boton--sec" href="../og-image.svg" download>Descargar SVG</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var lienzo = document.getElementById('lienzo');
+  var ctx = lienzo.getContext('2d');
+  var ANCHO = 1200;
+  var ALTO = 630;
+
+  function gradienteDiagonal() {
+    var g = ctx.createLinearGradient(0, 0, ANCHO, ALTO);
+    g.addColorStop(0, '#05060d');
+    g.addColorStop(0.35, '#0b1030');
+    g.addColorStop(0.7, '#241653');
+    g.addColorStop(1, '#05060d');
+    return g;
+  }
+
+  function halo(x, y, radio, color, opacidad) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, radio);
+    g.addColorStop(0, color.replace('OPACIDAD', opacidad));
+    g.addColorStop(1, color.replace('OPACIDAD', '0'));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, ANCHO, ALTO);
+  }
+
+  function estrellas() {
+    ctx.save();
+    for (var i = 0; i < 130; i += 1) {
+      var x = Math.random() * ANCHO;
+      var y = Math.random() * ALTO;
+      var r = Math.random() * 1.9 + 0.4;
+      ctx.globalAlpha = Math.random() * 0.7 + 0.15;
+      ctx.fillStyle = Math.random() > 0.75 ? '#f3d38a' : '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function fuego(x, y, largo, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 22;
+    ctx.globalAlpha = 0.55;
+
+    var puntas = 14;
+    for (var i = 0; i < puntas; i += 1) {
+      var angulo = (Math.PI * 2 * i) / puntas;
+      var l = largo * (0.65 + Math.random() * 0.45);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(angulo) * 6, Math.sin(angulo) * 6);
+      ctx.lineTo(Math.cos(angulo) * l, Math.sin(angulo) * l);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function rectRedondeado(x, y, ancho, alto, radio) {
+    ctx.beginPath();
+    ctx.moveTo(x + radio, y);
+    ctx.lineTo(x + ancho - radio, y);
+    ctx.quadraticCurveTo(x + ancho, y, x + ancho, y + radio);
+    ctx.lineTo(x + ancho, y + alto - radio);
+    ctx.quadraticCurveTo(x + ancho, y + alto, x + ancho - radio, y + alto);
+    ctx.lineTo(x + radio, y + alto);
+    ctx.quadraticCurveTo(x, y + alto, x, y + alto - radio);
+    ctx.lineTo(x, y + radio);
+    ctx.quadraticCurveTo(x, y, x + radio, y);
+    ctx.closePath();
+  }
+
+  function dibujar() {
+    // Fondo
+    ctx.fillStyle = gradienteDiagonal();
+    ctx.fillRect(0, 0, ANCHO, ALTO);
+
+    halo(200, 80, 620, 'rgba(43, 83, 201, OPACIDAD)', '0.5');
+    halo(1030, 40, 620, 'rgba(124, 58, 237, OPACIDAD)', '0.45');
+    halo(600, 340, 560, 'rgba(243, 211, 138, OPACIDAD)', '0.22');
+
+    estrellas();
+    fuego(150, 118, 72, '#f3d38a');
+    fuego(1046, 96, 60, '#a78bfa');
+
+    // Tarjeta de cristal
+    ctx.save();
+    rectRedondeado(180, 150, 840, 330, 34);
+    var relleno = ctx.createLinearGradient(180, 150, 1020, 480);
+    relleno.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
+    relleno.addColorStop(1, 'rgba(255, 255, 255, 0.035)');
+    ctx.fillStyle = relleno;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(243, 211, 138, 0.48)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    // Texto superior
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f3d38a';
+    ctx.globalAlpha = 0.95;
+    ctx.font = '600 22px Georgia, "Times New Roman", serif';
+
+    // Espaciado manual de letras
+    var superior = 'MANADA MILÚ · BIENVENIDA AL 2027';
+    var separacion = 7;
+    var anchoTotal = 0;
+    for (var i = 0; i < superior.length; i += 1) {
+      anchoTotal += ctx.measureText(superior.charAt(i)).width + separacion;
+    }
+    var inicio = 600 - anchoTotal / 2;
+    for (var j = 0; j < superior.length; j += 1) {
+      ctx.textAlign = 'left';
+      ctx.fillText(superior.charAt(j), inicio, 246);
+      inicio += ctx.measureText(superior.charAt(j)).width + separacion;
+    }
+    ctx.restore();
+
+    // Línea dorada
+    ctx.save();
+    var linea = ctx.createLinearGradient(430, 0, 770, 0);
+    linea.addColorStop(0, 'rgba(243, 211, 138, 0)');
+    linea.addColorStop(0.5, 'rgba(243, 211, 138, 0.9)');
+    linea.addColorStop(1, 'rgba(243, 211, 138, 0)');
+    ctx.strokeStyle = linea;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(430, 282);
+    ctx.lineTo(770, 282);
+    ctx.stroke();
+    ctx.restore();
+
+    // Título
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '600 64px Georgia, "Times New Roman", serif';
+    var gradienteTexto = ctx.createLinearGradient(0, 320, 0, 380);
+    gradienteTexto.addColorStop(0, '#fffaee');
+    gradienteTexto.addColorStop(0.45, '#f3d38a');
+    gradienteTexto.addColorStop(1, '#d9a53b');
+    ctx.fillStyle = gradienteTexto;
+    ctx.shadowColor = 'rgba(243, 211, 138, 0.55)';
+    ctx.shadowBlur = 26;
+    ctx.fillText('La última cajita del año', 600, 372);
+    ctx.restore();
+
+    // Subtítulo
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#b6c0da';
+    ctx.font = '21px Helvetica, Arial, sans-serif';
+    ctx.fillText('Su deseo, su aprendizaje y su consejo · Se abre el 1 de enero de 2027', 600, 428);
+    ctx.restore();
+
+    // Pie
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#8f9ab6';
+    ctx.font = '18px Helvetica, Arial, sans-serif';
+    ctx.fillText('Manada Milú  ·  2027', 600, 580);
+    ctx.restore();
+  }
+
+  dibujar();
+
+  document.getElementById('descargar').addEventListener('click', function () {
+    if (lienzo.toBlob) {
+      lienzo.toBlob(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = 'og-image.jpg';
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }, 'image/jpeg', 0.92);
+    } else {
+      var enlace2 = document.createElement('a');
+      enlace2.href = lienzo.toDataURL('image/jpeg', 0.92);
+      enlace2.download = 'og-image.jpg';
+      enlace2.click();
+    }
+  });
+})();
+</script>
+</body>
+</html>

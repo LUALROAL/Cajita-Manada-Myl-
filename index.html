@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>La última cajita del año · Manada Milú · 2027</title>
+  <meta name="description" content="Deje su deseo para el 2027, su aprendizaje del 2026 y un consejo para la comunidad. La cajita de la Manada Milú permanecerá cerrada hasta el 1 de enero de 2027.">
+  <meta name="theme-color" content="#05060d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+
+  <!-- ====================================================================
+       OPEN GRAPH / WHATSAPP
+       IMPORTANTÍSIMO: estas URLs deben ser ABSOLUTAS para que la vista
+       previa funcione al compartir el enlace. Reemplace
+       https://lualroal.github.io/Cajita-Manada-Myl-/ por la URL real de su
+       GitHub Pages (ver README, paso 8).
+       ==================================================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La última cajita del año · Manada Milú">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="La última cajita del año · Manada Milú">
+  <meta property="og:description" content="Deje su deseo para el 2027, su aprendizaje del 2026 y un consejo para la comunidad. La cajita se abrirá el 1 de enero de 2027. 🐘💙">
+  <meta property="og:url" content="https://lualroal.github.io/Cajita-Manada-Myl-/">
+  <meta property="og:image" content="https://lualroal.github.io/Cajita-Manada-Myl-/assets/images/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://lualroal.github.io/Cajita-Manada-Myl-/assets/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La última cajita del año · Manada Milú">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="La última cajita del año · Manada Milú">
+  <meta name="twitter:description" content="Deje su deseo para el 2027, su aprendizaje del 2026 y un consejo para la comunidad.">
+  <meta name="twitter:image" content="https://lualroal.github.io/Cajita-Manada-Myl-/assets/images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+  <!-- Tipografías (con respaldo a fuentes del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#formulario">Saltar a la cajita</a>
+
+  <!-- Fondo animado (estrellas, partículas y fuegos artificiales) -->
+  <canvas id="cielo" class="cielo" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <!-- ================================ HERO ================================ -->
+  <header class="hero" id="inicio">
+    <div class="hero__contenido">
+
+      <!-- La cajita mágica + Luni -->
+      <div class="hero__escena" aria-hidden="true">
+        <div class="escena">
+          <img class="escena__cajita" src="assets/images/cajita.svg" alt="" width="232" height="232" decoding="async">
+          <span class="escena__luni">
+            <img class="escena__luni-img" src="assets/images/luni.svg" alt="" width="104" height="104" decoding="async">
+            <span class="escena__luni-nombre">Luni</span>
+          </span>
+          <span class="escena__destello escena__destello--a"></span>
+          <span class="escena__destello escena__destello--b"></span>
+        </div>
+      </div>
+
+      <p class="hero__eyebrow" data-config="tituloSuperior">Manada Milú · Bienvenida al 2027</p>
+
+      <h1 class="hero__titulo" id="tituloPrincipal">
+        <span class="hero__titulo-texto" data-config="titulo">✨ La última cajita del año ✨</span>
+        <span class="anio" id="anioHero" data-anio>2027</span>
+      </h1>
+
+      <div class="separador" aria-hidden="true">
+        <span class="separador__linea"></span>
+        <span class="separador__estrella">✦</span>
+        <span class="separador__linea"></span>
+      </div>
+
+      <div class="hero__mensaje" id="heroMensaje" data-config-parrafos="mensaje">
+        <p>Este año nos dejó historias, momentos inolvidables, aprendizajes y sueños por cumplir.</p>
+        <p>Queremos guardar un pedacito de todo lo que vivimos y recibir juntos un nuevo comienzo.</p>
+        <p>Te invitamos a dejar tus deseos, aprendizajes y consejos en nuestra última cajita del año.</p>
+        <p>Pero recuerda: permanecerá cerrada hasta el 1 de enero de 2027.</p>
+        <p>¿Te animas a dejar tu huellita?</p>
+      </div>
+
+      <div class="hero__acciones">
+        <a class="btn btn--principal btn--grande" href="#formulario" id="btnEmpezar" data-config="textoBotonPrincipal">
+          🎁 DEJAR MI HUELLA
+        </a>
+        <a class="btn btn--fantasma" href="#como-funciona" data-ir-a="como-funciona">
+          ¿Cómo funciona?
+        </a>
+      </div>
+
+      <p class="hero__aviso" id="avisoCerrado" hidden>
+        🌙 La cajita está cerrada por ahora. ¡Gracias por su interés!
+      </p>
+
+      <p class="hero__nota" data-config="notaHero">🐘 La cajita se abrirá el 1 de enero de 2027</p>
+
+      <ul class="hero__sellos" aria-label="Características de la dinámica">
+        <li>3 mensajes</li>
+        <li>Puede ser anónimo</li>
+        <li>Se abre el 1 de enero</li>
+      </ul>
+
+      <a class="hero__scroll" href="#formulario" aria-label="Desplazarse a la cajita">
+        <span class="hero__scroll-icono" aria-hidden="true"></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================================ MAIN ================================ -->
+  <main class="contenedor" id="contenido">
+
+    <!-- Dinámica cerrada -->
+    <section class="tarjeta tarjeta--cerrada" id="tarjetaCerrado" aria-labelledby="tituloCerrado" hidden>
+      <p class="tarjeta__icono" aria-hidden="true">🌙</p>
+      <h2 id="tituloCerrado" data-config="tituloCerrado">🌙 La cajita está cerrada por ahora</h2>
+      <p class="tarjeta__texto" id="mensajeCerrado" data-config="mensajeCerrado">
+        Gracias por querer dejar su huellita. En este momento no estamos recibiendo mensajes.
+      </p>
+      <a class="btn btn--fantasma" href="#inicio" data-ir-a="inicio">Volver al inicio</a>
+    </section>
+
+    <!-- Formulario: 3 mensajes + identificación -->
+    <section class="tarjeta" id="formulario" aria-labelledby="formTitulo">
+      <header class="tarjeta__cabecera">
+        <p class="tarjeta__etiqueta">Manada Milú · <span data-anio>2027</span></p>
+        <h2 class="tarjeta__titulo" id="formTitulo" tabindex="-1">Deje su huellita en la cajita</h2>
+        <p class="tarjeta__sub">
+          Tres mensajes y su identificación. Sin correo, sin teléfono, sin contraseña.
+        </p>
+        <p class="tarjeta__ayuda" id="ayudaGeneral">Cada mensaje admite hasta 2.000 caracteres.</p>
+      </header>
+
+      <form id="formDeseo" novalidate autocomplete="off">
+
+        <!-- 1. Deseo 2027 -->
+        <div class="apartado">
+          <div class="apartado__cabecera">
+            <span class="apartado__icono" aria-hidden="true">⭐</span>
+            <div class="apartado__texto-cabecera">
+              <h3 class="apartado__titulo" id="tituloDeseo">Mi deseo para el <span data-anio>2027</span></h3>
+              <p class="apartado__pregunta" id="preguntaDeseo">
+                ¿Qué deseas con todo tu corazón para el próximo año?
+              </p>
+            </div>
+          </div>
+
+          <label class="sr-only" for="deseo2027">Su deseo para el 2027</label>
+          <textarea
+            class="entrada entrada--area"
+            id="deseo2027"
+            name="deseo2027"
+            rows="6"
+            maxlength="2000"
+            required
+            placeholder="Escriba aquí su deseo para el 2027..."
+            aria-describedby="ayudaDeseo contadorDeseo errorDeseo"
+            enterkeyhint="enter"></textarea>
+
+          <div class="campo__pie">
+            <p class="campo__ayuda" id="ayudaDeseo">Obligatorio · máximo 2.000 caracteres</p>
+            <p class="contador" id="contadorDeseo" aria-live="off">0 / 2.000</p>
+          </div>
+
+          <p class="campo__error" id="errorDeseo" role="alert"></p>
+        </div>
+
+        <!-- 2. Aprendizaje 2026 -->
+        <div class="apartado">
+          <div class="apartado__cabecera">
+            <span class="apartado__icono" aria-hidden="true">💭</span>
+            <div class="apartado__texto-cabecera">
+              <h3 class="apartado__titulo" id="tituloAprendizaje">Mi aprendizaje del <span data-anio-actual>2026</span></h3>
+              <p class="apartado__pregunta" id="preguntaAprendizaje">
+                ¿Qué te enseñó este año? ¿Qué experiencia te hizo crecer o ver la vida de otra manera?
+              </p>
+            </div>
+          </div>
+
+          <label class="sr-only" for="aprendizaje2026">Su aprendizaje del 2026</label>
+          <textarea
+            class="entrada entrada--area"
+            id="aprendizaje2026"
+            name="aprendizaje2026"
+            rows="6"
+            maxlength="2000"
+            required
+            placeholder="Escriba aquí lo que aprendió durante este año..."
+            aria-describedby="ayudaAprendizaje contadorAprendizaje errorAprendizaje"
+            enterkeyhint="enter"></textarea>
+
+          <div class="campo__pie">
+            <p class="campo__ayuda" id="ayudaAprendizaje">Obligatorio · máximo 2.000 caracteres</p>
+            <p class="contador" id="contadorAprendizaje" aria-live="off">0 / 2.000</p>
+          </div>
+
+          <p class="campo__error" id="errorAprendizaje" role="alert"></p>
+        </div>
+
+        <!-- 3. Consejo -->
+        <div class="apartado">
+          <div class="apartado__cabecera">
+            <span class="apartado__icono" aria-hidden="true">💌</span>
+            <div class="apartado__texto-cabecera">
+              <h3 class="apartado__titulo" id="tituloConsejo">Mi consejo para alguien</h3>
+              <p class="apartado__pregunta" id="preguntaConsejo">
+                Si pudieras regalarle un consejo a alguien que comienza un nuevo año,
+                ¿qué le dirías desde lo que aprendiste?
+              </p>
+            </div>
+          </div>
+
+          <label class="sr-only" for="consejo">Su consejo para la comunidad</label>
+          <textarea
+            class="entrada entrada--area"
+            id="consejo"
+            name="consejo"
+            rows="6"
+            maxlength="2000"
+            required
+            placeholder="Escriba aquí su consejo para la comunidad..."
+            aria-describedby="ayudaConsejo contadorConsejo errorConsejo"
+            enterkeyhint="enter"></textarea>
+
+          <div class="campo__pie">
+            <p class="campo__ayuda" id="ayudaConsejo">Obligatorio · máximo 2.000 caracteres</p>
+            <p class="contador" id="contadorConsejo" aria-live="off">0 / 2.000</p>
+          </div>
+
+          <p class="campo__error" id="errorConsejo" role="alert"></p>
+        </div>
+
+        <!-- 4. Identificación -->
+        <div class="apartado" role="group" aria-labelledby="tituloIdent">
+          <div class="apartado__cabecera">
+            <span class="apartado__icono" aria-hidden="true">🐘</span>
+            <div class="apartado__texto-cabecera">
+              <h3 class="apartado__titulo" id="tituloIdent">¿Cómo quiere identificarse?</h3>
+              <p class="apartado__pregunta" id="preguntaIdent">
+                Como quiera: con su nombre, con un emoji o de forma anónima.
+              </p>
+            </div>
+          </div>
+
+          <div class="segmentos">
+            <label class="segmento">
+              <input type="radio" name="tipoIdentificacion" value="nombre" class="sr-only" checked>
+              <span class="segmento__cara">
+                <span class="segmento__emoji" aria-hidden="true">👤</span>
+                <span class="segmento__texto">Mi nombre</span>
+              </span>
+            </label>
+
+            <label class="segmento">
+              <input type="radio" name="tipoIdentificacion" value="emoji" class="sr-only">
+              <span class="segmento__cara">
+                <span class="segmento__emoji" aria-hidden="true">😊</span>
+                <span class="segmento__texto">Un emoji</span>
+              </span>
+            </label>
+
+            <label class="segmento">
+              <input type="radio" name="tipoIdentificacion" value="anonimo" class="sr-only">
+              <span class="segmento__cara">
+                <span class="segmento__emoji" aria-hidden="true">🎭</span>
+                <span class="segmento__texto">Anónimo</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="panel-ident" id="panelNombre">
+            <label class="campo__etiqueta" for="inputNombre">Su nombre o apodo</label>
+            <input
+              class="entrada"
+              id="inputNombre"
+              name="nombre"
+              type="text"
+              maxlength="40"
+              placeholder="Ej.: Luna"
+              autocomplete="nickname"
+              enterkeyhint="done"
+              aria-describedby="errorNombre ayudaNombre">
+            <p class="campo__ayuda" id="ayudaNombre">Solo la administradora de la cajita lo verá.</p>
+            <p class="campo__error" id="errorNombre" role="alert"></p>
+          </div>
+
+          <div class="panel-ident" id="panelEmoji" hidden>
+            <p class="campo__etiqueta" id="emojiLeyenda">Elija el emoji que lo represente</p>
+            <div class="emojis" id="listaEmojis" role="group" aria-labelledby="emojiLeyenda"></div>
+            <p class="campo__error" id="errorEmoji" role="alert"></p>
+          </div>
+
+          <p class="nota" id="notaAnonimo" hidden>
+            Se guardará como <strong>Anónimo</strong>. Nadie sabrá quién dejó la huellita.
+          </p>
+        </div>
+
+        <!-- Honeypot antispam: invisible para personas, tentador para bots -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="campoSitioWeb">No completar este campo</label>
+          <input type="text" id="campoSitioWeb" name="sitioWeb" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- 5. Depósito -->
+        <div class="envio">
+          <button class="btn btn--principal btn--grande btn--ancho" type="submit" id="btnEnviar">
+            <span class="btn__spinner" aria-hidden="true"></span>
+            <span id="textoBotonEnviar" data-config="textoBotonEnviar">🎁 DEPOSITAR EN LA CAJITA</span>
+          </button>
+
+          <p class="estado" id="estadoEnvio" role="status" aria-live="polite"></p>
+
+          <p class="envio__nota">
+            Su huellita se guarda en privado. Solo la administradora de la Manada puede
+            abrir la cajita.
+          </p>
+        </div>
+      </form>
+
+      <footer class="tarjeta__pie">
+        <a class="enlace-volver" href="#inicio" data-ir-a="inicio">↑ Volver al inicio</a>
+      </footer>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="pasos" id="como-funciona" aria-labelledby="tituloPasos">
+      <h2 class="pasos__titulo" id="tituloPasos">Así de fácil</h2>
+
+      <div class="pasos__rejilla">
+        <article class="paso">
+          <p class="paso__icono" aria-hidden="true">⭐</p>
+          <h3 class="paso__titulo">Su deseo para el 2027</h3>
+          <p class="paso__texto">Cuente qué espera con todo el corazón para el año que viene.</p>
+        </article>
+
+        <article class="paso">
+          <p class="paso__icono" aria-hidden="true">💭</p>
+          <h3 class="paso__titulo">Su aprendizaje del 2026</h3>
+          <p class="paso__texto">Comparta qué le enseñó este año y qué lo hizo crecer.</p>
+        </article>
+
+        <article class="paso">
+          <p class="paso__icono" aria-hidden="true">💌</p>
+          <h3 class="paso__titulo">Un consejo para alguien</h3>
+          <p class="paso__texto">Deje una palabra que le sirva a quien empieza un nuevo año.</p>
+        </article>
+      </div>
+
+      <p class="pasos__nota">
+        🐘 Luni guardará su huellita en la cajita y la abriremos juntos el 1 de enero de
+        <span data-anio>2027</span>.
+      </p>
+    </section>
+  </main>
+
+  <!-- ================================ FOOTER ================================ -->
+  <footer class="pie">
+    <p class="pie__texto" data-config="piePagina">Hecho con cariño por la Manada Milú para recibir el 2027 🐘💙</p>
+    <p class="pie__mini">La última cajita del año · Manada Milú</p>
+  </footer>
+
+  <button class="btn-arriba" id="btnArriba" type="button" aria-label="Volver arriba">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  <!-- ============================= MODAL DE ÉXITO ============================ -->
+  <div class="modal" id="modalExito" hidden>
+    <div class="modal__fondo" data-cerrar-modal></div>
+
+    <div class="modal__caja" role="dialog" aria-modal="true" aria-labelledby="exitoTitulo" aria-describedby="exitoTexto">
+      <div class="modal__brillo" aria-hidden="true"></div>
+
+      <!-- El sobre entra en la cajita (CSS puro, respeta reduced motion) -->
+      <div class="escena-exito" aria-hidden="true">
+        <span class="escena-exito__sobre">
+          <svg viewBox="0 0 54 38" width="54" height="38" focusable="false">
+            <rect x="1" y="1" width="52" height="36" rx="5" fill="#fff9ec" stroke="#e2b559" stroke-width="2"/>
+            <path d="M2 6 L27 22 L52 6" fill="none" stroke="#e2b559" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M3 34 L21 20 M51 34 L33 20" stroke="#e2b559" stroke-width="2" opacity="0.5"/>
+          </svg>
+        </span>
+        <img class="escena-exito__cajita" src="assets/images/cajita.svg" alt="" width="118" height="118" decoding="async">
+      </div>
+
+      <h2 class="modal__titulo" id="exitoTitulo" data-config="tituloExito">🎉 ¡Su huellita ya está guardada! 💙</h2>
+      <div class="modal__texto" id="exitoTexto" data-config-parrafos="textoExito">
+        <p>Su mensaje descansará en nuestra cajita hasta el primero de enero.</p>
+        <p>Gracias por formar parte de esta historia.</p>
+        <p>Atentamente, Manada Milú. 🐘✨</p>
+      </div>
+      <p class="modal__codigo" id="codigoRegistro" hidden></p>
+
+      <div class="modal__acciones">
+        <button class="btn btn--principal" type="button" id="btnOtroDeseo" data-config="textoBotonOtro">
+          ✨ DEJAR OTRA HUELLA
+        </button>
+        <button class="btn btn--fantasma" type="button" id="btnCerrarModal">Volver al inicio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confeti por encima de todo (solo durante la celebración) -->
+  <canvas id="confeti" class="confeti" aria-hidden="true"></canvas>
+
+  <noscript>
+    <div class="sin-js">
+      <p><strong>Necesita activar JavaScript</strong> para dejar su huellita en la cajita.</p>
+    </div>
+  </noscript>
+
+  <!-- Scripts: config primero, luego módulos, app al final -->
+  <script src="js/config.js" defer></script>
+  <script src="js/emojis.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

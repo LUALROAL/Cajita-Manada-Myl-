@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- La cajita mágica del año: cerrada, con luz dorada escapando por la tapa. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="La última cajita del año">
+  <defs>
+    <linearGradient id="cuerpo" x1="0.15" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#33509f"/>
+      <stop offset="0.45" stop-color="#22306f"/>
+      <stop offset="1" stop-color="#141a44"/>
+    </linearGradient>
+
+    <linearGradient id="tapa" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#4562bd"/>
+      <stop offset="0.6" stop-color="#2a3a80"/>
+      <stop offset="1" stop-color="#1b2456"/>
+    </linearGradient>
+
+    <linearGradient id="oro" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#fff6dd"/>
+      <stop offset="0.4" stop-color="#f3d38a"/>
+      <stop offset="0.75" stop-color="#e2b559"/>
+      <stop offset="1" stop-color="#c9912f"/>
+    </linearGradient>
+
+    <radialGradient id="halo" cx="50%" cy="46%" r="50%">
+      <stop offset="0" stop-color="#f3d38a" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#f3d38a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#f3d38a" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="suave" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+
+  <!-- Halo y sombra -->
+  <circle cx="130" cy="128" r="118" fill="url(#halo)"/>
+  <ellipse cx="130" cy="226" rx="76" ry="13" fill="#04060f" opacity="0.45"/>
+
+  <!-- Cuerpo de la caja -->
+  <rect x="62" y="120" width="136" height="100" rx="14" fill="url(#cuerpo)"
+        stroke="#f3d38a" stroke-opacity="0.28" stroke-width="1.4"/>
+  <rect x="62" y="120" width="136" height="100" rx="14" fill="none"
+        stroke="#ffffff" stroke-opacity="0.06" stroke-width="6"/>
+
+  <!-- Brillo lateral -->
+  <path d="M74 132 q0 -6 8 -6 h6 v84 h-6 q-8 0 -8 -6 z" fill="#ffffff" opacity="0.07"/>
+
+  <!-- Cinta vertical -->
+  <rect x="119" y="122" width="22" height="98" fill="url(#oro)"/>
+  <rect x="124" y="122" width="5" height="98" fill="#fff6dd" opacity="0.45"/>
+
+  <!-- Tapa -->
+  <rect x="50" y="96" width="160" height="38" rx="11" fill="url(#tapa)"
+        stroke="#f3d38a" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="50" y="96" width="160" height="38" rx="11" fill="none"
+        stroke="#ffffff" stroke-opacity="0.1" stroke-width="5"/>
+  <rect x="56" y="101" width="148" height="6" rx="3" fill="#ffffff" opacity="0.14"/>
+
+  <!-- Cinta de la tapa -->
+  <rect x="119" y="96" width="22" height="38" fill="url(#oro)"/>
+  <rect x="124" y="96" width="5" height="38" fill="#fff6dd" opacity="0.4"/>
+
+  <!-- Lazo -->
+  <g>
+    <path d="M130 96 C118 66 84 64 84 82 C84 95 108 98 130 96 Z" fill="url(#oro)"/>
+    <path d="M130 96 C142 66 176 64 176 82 C176 95 152 98 130 96 Z" fill="url(#oro)"/>
+    <path d="M130 92 C120 74 100 72 99 82 C98 90 114 93 130 92 Z" fill="#fff6dd" opacity="0.28"/>
+    <path d="M130 92 C140 74 160 72 161 82 C162 90 146 93 130 92 Z" fill="#fff6dd" opacity="0.2"/>
+    <circle cx="130" cy="94" r="7.5" fill="#ffeab8" stroke="#d9a53b" stroke-width="1.4"/>
+  </g>
+
+  <!-- Destellos -->
+  <g fill="#f3d38a">
+    <path d="M196 132 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 Z" opacity="0.9"/>
+    <path d="M62 158 l2 4.8 4.8 2 -4.8 2 -2 4.8 -2 -4.8 -4.8 -2 4.8 -2 Z" opacity="0.7"/>
+    <circle cx="200" cy="186" r="2.2" opacity="0.65"/>
+    <circle cx="48" cy="132" r="1.8" opacity="0.55"/>
+  </g>
+
+  <!-- Placa con corazón -->
+  <path d="M130 170 c-6-7 -17-3 -17 5 0 7 10 12 17 17 7-5 17-10 17-17 0-8 -11-12 -17-5 z"
+        fill="#f3d38a" opacity="0.92"/>
+</svg>
